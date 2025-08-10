@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Percent Method — FX Cancellation</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Percent Method</h1>
+    <p class="center muted">Supplier gives up a <b>percent</b> of their payment (A2). We may also give up a percent of our commission (A1).</p>
+
+    <form id="form-percent" novalidate>
+      <div id="error" class="error" role="alert" aria-live="polite"></div>
+
+      <div class="form-row">
+        <label for="A">A — Total Service Cost (customer currency)</label>
+        <input id="A" name="A" type="number" step="0.01" min="0" placeholder="e.g. 1041.72" required />
+      </div>
+
+      <div class="form-row">
+        <label for="supplierGiveUpPercent">Supplier Give-Up (%) of A2</label>
+        <input id="supplierGiveUpPercent" type="number" step="0.01" min="0" max="100" placeholder="e.g. 50" required />
+        <small class="badge">B = A2 × (percent / 100)</small>
+      </div>
+
+      <div class="form-row">
+        <label for="G">G — Our Commission Give-Up (%)</label>
+        <input id="G" name="G" type="number" step="0.01" min="0" max="100" placeholder="0–100" required />
+      </div>
+
+      <button class="btn btn-primary" type="submit">Calculate</button>
+      <button class="btn btn-secondary" type="button" id="btn-save" disabled>Save Case</button>
+    </form>
+
+    <div id="results" hidden></div>
+
+    <h3 class="mt">History</h3>
+    <table class="table" id="history">
+      <thead>
+        <tr><th>Date</th><th>Method</th><th>A</th><th>B</th><th>F</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="actions">
+      <a class="link" href="index.html">← Back to methods</a>
+    </div>
+  </div>
+
+  <script src="app/utils.js" type="module"></script>
+  <script src="app/storage.js" type="module"></script>
+  <script src="app/app.percent.js" type="module"></script>
+</body>
+</html>
